@@ -1,12 +1,12 @@
 """Exercise 5.11: magnetisation histograms and the Binder cumulant.
 
 Runs the cluster algorithm on a grid of temperatures around T_c for several
-lattice sizes.  As the exercise asks, each run starts from the configuration
+lattice sizes. As the exercise asks, each run starts from the configuration
 saved by the previous run at the same temperature (data/configs/), or from
 random spins if there is none, and saves its final configuration for the
-next run.  Plots the Binder cumulant B(T) = (3 - <m^4>/<m^2>^2) / 2 with the
+next run. Plots the Binder cumulant B(T) = (3 - <m^4>/<m^2>^2) / 2 with the
 exact curves for 4x4 and 6x6; the curves for different L cross close to
-T_c.  Also plots magnetisation histograms below, at and above T_c.
+T_c. Also plots magnetisation histograms below, at and above T_c.
 
 Writes figures/ex5_11_binder.png, figures/ex5_11_histograms.png and
 results/ex5_11_binder.csv.
@@ -67,7 +67,7 @@ def plot_binder(rows, args):
     ax.text(T_C + 0.005, ax.get_ylim()[0] + 0.02, "T$_c$", color="grey")
     ax.set_xlabel("temperature T")
     ax.set_ylabel("Binder cumulant B")
-    ax.set_title("Binder cumulants for different L cross close to T$_c$")
+    ax.set_title("Binder cumulant against T")
     ax.legend(fontsize=8, frameon=False)
     fig.tight_layout()
     fig.savefig(FIGURE_DIR / "ex5_11_binder.png", dpi=150)
@@ -86,7 +86,7 @@ def plot_histograms(args):
         ax.set_xlabel("magnetisation per spin m")
         ax.set_xlim(-1.05, 1.05)
     axes[0].set_ylabel("probability")
-    fig.suptitle(f"Magnetisation histograms, L = {L}: two peaks below T$_c$, one above", fontsize=11)
+    fig.suptitle(f"Magnetisation histograms, L = {L}", fontsize=11)
     fig.tight_layout()
     fig.savefig(FIGURE_DIR / "ex5_11_histograms.png", dpi=150)
 

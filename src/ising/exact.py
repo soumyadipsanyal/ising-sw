@@ -2,8 +2,8 @@
 
 Gray-code enumeration of every configuration gives the number of
 configurations N(E, M) with energy E and magnetisation M (Krauth Alg. 5.2
-and 5.3, Exercises 5.3 and 5.6).  Thermodynamic averages then follow by
-summing over E and M (Alg. 5.4, Exercise 5.4).  These exact values are the
+and 5.3, Exercises 5.3 and 5.6). Thermodynamic averages then follow by
+summing over E and M (Alg. 5.4, Exercise 5.4). These exact values are the
 reference that every Monte Carlo result in this project is tested against.
 """
 
@@ -23,7 +23,7 @@ def _gray_enumerate(nbr, n_sites, nb):
 
     Consecutive configurations of the binary-reflected Gray code differ by
     one spin: at step i it is the spin at the position of the lowest set bit
-    of i.  E and M are updated locally, so each step costs O(1).
+    of i. E and M are updated locally, so each step costs O(1).
     """
     spins = -np.ones(n_sites, dtype=np.int8)  # start with all spins down
     E = -nb

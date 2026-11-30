@@ -1,17 +1,18 @@
 """Check the error bars: are they the right size, and is there any bias?
 
 A single run whose result lies two error bars from the exact value proves
-nothing: that happens in about 1 run in 20.  This script repeats a short run
+nothing: that happens in about 1 run in 20. This script repeats a short run
 many times with independent seeds and asks two questions:
 
 * bias: does the mean over all runs agree with the exact value?
 * calibration: is the spread of the run results equal to the error bar
-  that each run reports?  (The ratio should be close to 1.)
+  that each run reports? (The ratio should be close to 1.)
 
 Writes results/error_bar_check.md.
 
     python scripts/check_error_bars.py
     python scripts/check_error_bars.py --runs 200 --T 3.0
+    python scripts/check_error_bars.py --T 1.5 --runs 60 --seed 50000 --out error_bar_check_T1.5.md
 """
 
 import argparse
@@ -56,6 +57,7 @@ def main():
     parser.add_argument("--runs", type=int, default=50, help="independent runs per case")
     parser.add_argument("--n", type=float, default=2e6, help="sweeps or cluster steps per run")
     parser.add_argument("--seed", type=int, default=40000)
+    parser.add_argument("--out", default="error_bar_check.md", help="file name in results/")
     args = parser.parse_args()
 
     start = time.time()
@@ -71,13 +73,13 @@ def main():
         "# Error-bar check\n\n"
         f"Each case repeats a run of {int(args.n):,} sweeps (Metropolis) or cluster steps with "
         f"{args.runs} independent seeds. Without bias, the mean of the runs agrees with the exact "
-        "value within about two errors of the mean. With honest error bars, the spread of the run "
+        "value within about two errors of the mean. If the error bars are the right size, the spread of the run "
         "results divided by the average reported error is close to 1, and about 5% of runs lie "
         "beyond two error bars.\n\n" + "\n".join(lines) + f"\n\nRun time {time.time() - start:.0f} s.\n"
     )
     print(text)
     RESULT_DIR.mkdir(exist_ok=True)
-    (RESULT_DIR / "error_bar_check.md").write_text(text)
+    (RESULT_DIR / args.out).write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":

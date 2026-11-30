@@ -1,10 +1,10 @@
 """Cluster algorithm for the Ising model (Krauth Alg. 5.9, Exercise 5.11).
 
-This is the Wolff algorithm.  Each step starts a cluster C at a random site
+This is the Wolff algorithm. Each step starts a cluster C at a random site
 j and grows it in generations: every site k in the current frontier F_old
 tries to add each neighbour l that has the same spin and is not yet in C,
-with probability p = 1 - exp(-2 beta).  Sites added form the next frontier
-F_new.  When no site is added, the whole cluster is flipped.  Every step is
+with probability p = 1 - exp(-2 beta). Sites added form the next frontier
+F_new. When no site is added, the whole cluster is flipped. Every step is
 accepted.
 
 As Exercise 5.11 suggests, C, F_old and F_new are plain arrays and cluster

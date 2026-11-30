@@ -1,7 +1,7 @@
 """Square-lattice geometry (Krauth, Exercise 5.1).
 
 Sites of an Lx x Ly lattice are numbered n = x + Lx * y, with column
-x = n % Lx and row y = n // Lx.  Every program in the package works only
+x = n % Lx and row y = n // Lx. Every program in the package works only
 with the neighbour table, so changing the lattice means changing this file.
 """
 
@@ -16,7 +16,7 @@ def neighbour_table(Lx, Ly=None, periodic=True):
     """Return the neighbour table nbr[n, k] of an Lx x Ly square lattice.
 
     Column k holds the neighbour to the right (k = 0), above (1), to the
-    left (2) and below (3).  With open boundaries a missing neighbour is -1.
+    left (2) and below (3). With open boundaries a missing neighbour is -1.
     On a periodic lattice with Lx = 2 the right and left neighbours are the
     same site, so that pair is joined by two bonds, as in Krauth's tables.
     """

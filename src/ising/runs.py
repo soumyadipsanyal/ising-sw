@@ -1,9 +1,9 @@
 """Helpers shared by the scripts: temperature grids and saved configurations.
 
 Exercise 5.11 asks each run to start from a configuration saved by an
-earlier run at the same temperature.  The file name must encode T exactly,
+earlier run at the same temperature. The file name must encode T exactly,
 so temperatures are built from integers and always written with the same
-format.  (Recomputing T as 1 / beta can change the last digit and silently
+format. (Recomputing T as 1 / beta can change the last digit and silently
 miss the saved file.)
 """
 

@@ -1,7 +1,7 @@
 """Exercise 5.11: test the cluster algorithm against exact enumeration.
 
 Same comparison as scripts/ex5_10_validate.py, for the cluster algorithm
-(Krauth Alg. 5.9).  Writes results/ex5_11_validation.md.
+(Krauth Alg. 5.9). Writes results/ex5_11_validation.md.
 
     python scripts/ex5_11_validate.py
     python scripts/ex5_11_validate.py --L 4 --T 2.0 --steps 2e9
@@ -44,7 +44,7 @@ def main():
     )
     print(text)
     RESULT_DIR.mkdir(exist_ok=True)
-    (RESULT_DIR / args.out).write_text(text)
+    (RESULT_DIR / args.out).write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":

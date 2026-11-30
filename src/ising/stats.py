@@ -1,9 +1,9 @@
 """Error bars from block averages.
 
 The samplers split a run into equal blocks and return, for each block, the
-block means of e, e^2, |m|, m^2 and m^4 (e = E/N, m = M/N).  When a block is
+block means of e, e^2, |m|, m^2 and m^4 (e = E/N, m = M/N). When a block is
 much longer than the autocorrelation time, block means are nearly
-independent, so their spread gives honest error bars.  Quantities that are
+independent, so their spread gives reliable error bars. Quantities that are
 not plain averages (specific heat, Binder cumulant) get their error bars from
 the jackknife over blocks.
 """

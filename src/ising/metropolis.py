@@ -1,8 +1,8 @@
 """Local Metropolis algorithm for the Ising model (Krauth Alg. 5.7, Exercise 5.10).
 
-Each step picks a random site k and proposes to flip its spin s.  With h the
+Each step picks a random site k and proposes to flip its spin s. With h the
 sum of the neighbouring spins, the energy change is dE = 2 s h, and the move
-is accepted with probability min(1, exp(-beta dE)).  The two improvements
+is accepted with probability min(1, exp(-beta dE)). The two improvements
 asked for in Exercise 5.10 are built in:
 
 * only a few values of dE occur, so exp(-beta dE) is read from a table;

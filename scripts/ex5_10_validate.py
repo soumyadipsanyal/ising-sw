@@ -4,7 +4,7 @@ Compares the energy per spin and the specific heat per spin with exact
 values from Gray-code enumeration (Exercises 5.3 and 5.4) on 4x4 and 6x6
 lattices with periodic boundaries, and writes results/ex5_10_validation.md.
 
-Krauth asks for agreement to four significant digits.  The default run gets
+Krauth asks for agreement to four significant digits. The default run gets
 the energy there in a few minutes; on 4x4 the specific heat needs about 100
 times more sweeps for its fourth digit (use --sweeps 2e9 and be patient).
 
@@ -49,7 +49,7 @@ def main():
     )
     print(text)
     RESULT_DIR.mkdir(exist_ok=True)
-    (RESULT_DIR / args.out).write_text(text)
+    (RESULT_DIR / args.out).write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":

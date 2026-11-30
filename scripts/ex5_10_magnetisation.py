@@ -2,9 +2,9 @@
 
 Runs local Metropolis for several lattice sizes and plots <|m|> against T
 (compare Krauth's Fig. 5.16), with the exact curves for 4x4 and 6x6 from
-enumeration and Onsager's magnetisation of the infinite lattice.  Near T_c
+enumeration and Onsager's magnetisation of the infinite lattice. Near T_c
 the autocorrelation time of Metropolis grows like L^2.17, so runs there are
-longer.  Writes figures/ex5_10_abs_magnetisation.png and
+longer. Writes figures/ex5_10_abs_magnetisation.png and
 results/ex5_10_abs_magnetisation.csv.
 
     python scripts/ex5_10_magnetisation.py
@@ -77,8 +77,8 @@ def main():
     ax.axvline(T_C, color="grey", lw=0.8, ls=":")
     ax.text(T_C + 0.03, 0.05, "T$_c$", color="grey")
     ax.set_xlabel("temperature T")
-    ax.set_ylabel("average absolute magnetisation ⟨|m|⟩")
-    ax.set_title("⟨|m|⟩ sharpens towards Onsager's curve as L grows")
+    ax.set_ylabel(r"average absolute magnetisation $\langle |m| \rangle$")
+    ax.set_title(r"$\langle |m| \rangle$ against T")
     ax.legend(fontsize=8, frameon=False)
     fig.tight_layout()
     FIGURE_DIR.mkdir(exist_ok=True)
